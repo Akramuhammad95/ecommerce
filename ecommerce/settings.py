@@ -26,17 +26,28 @@ SECRET_KEY = 'django-insecure-&=ifq#k3_g%^k*_6ufn#8^!gfasm@(+c2c#wi*!8t3&emqnbln
 DEBUG = True
 
 ALLOWED_HOSTS = []
+AUTH_USER_MODEL = 'users.User'
+# JWT Authentication settings
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'shop.apps.ShopConfig',
+    'users.apps.UsersConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
